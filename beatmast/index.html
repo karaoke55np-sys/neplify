@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neplify - Music Producer Community</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            line-height: 1.6;
+        }
+        
+        /* SIMPLIFIED STYLES - Full working site without backend */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            padding: 20px 0;
+            border-bottom: 1px solid #222;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #8a2be2;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #8a2be2, #00c9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #8a2be2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #6a1cb0;
+            transform: translateY(-2px);
+        }
+        
+        /* Beats Grid */
+        .beats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 80px 0;
+        }
+        
+        .beat-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .beat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .beat-cover {
+            height: 180px;
+            background: linear-gradient(45deg, #8a2be2, #00c9ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+        
+        .beat-info {
+            padding: 20px;
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            padding: 80px 0;
+            text-align: center;
+            background: #111;
+        }
+        
+        /* Forms */
+        .upload-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 15px;
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <i class="fas fa-wave-square"></i> Neplify
+                </div>
+                <div>
+                    <button class="btn" id="showUploadBtn">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Beat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Create & Share Beats</h1>
+            <p>The ultimate platform for music producers to upload, share, and discover amazing beats.</p>
+            <button class="btn" id="getStartedBtn">
+                <i class="fas fa-cloud-upload-alt"></i> Start Uploading Free
+            </button>
+        </div>
+    </section>
+
+    <!-- Beats Section -->
+    <section class="container">
+        <h2 style="font-size: 2.5rem; margin-top: 60px; margin-bottom: 30px;">Latest Beats</h2>
+        <div class="beats-grid" id="beatsContainer">
+            <!-- Beats will be added here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 style="margin-bottom: 30px;">Upload Your Beat</h2>
+            
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label>Beat Title</label>
+                    <input type="text" id="beatTitle" placeholder="Midnight Drive" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Producer Name</label>
+                    <input type="text" id="producerName" placeholder="Your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Genre</label>
+                    <input type="text" id="beatGenre" placeholder="Hip Hop, Trap, Lo-Fi" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="beatDescription" placeholder="Describe your beat...">
+                </div>
+                
+                <div class="form-group">
+                    <label>MP3 File</label>
+                    <input type="file" id="mp3File" accept=".mp3" required style="padding: 8px;">
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Beat
+                </button>
+            </form>
+            
+            <!-- Signup Form (shown first) -->
+            <div id="signupForm">
+                <h3 style="margin-bottom: 20px;">Join Neplify First</h3>
+                <p style="color: #aaa; margin-bottom: 30px;">Create a free account to upload beats</p>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="userPassword" placeholder="••••••••" required>
+                </div>
+                
+                <button class="btn" id="signupBtn" style="width: 100%; margin-bottom: 15px;">
+                    <i class="fas fa-user-plus"></i> Sign Up Free
+                </button>
+                
+                <p style="color: #666; font-size: 14px;">
+                    By signing up, you agree to our Terms and Privacy Policy
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" style="display: none; position: fixed; bottom: 20px; right: 20px; background: #00d95f; color: white; padding: 15px 25px; border-radius: 10px; z-index: 3000;">
+        <i class="fas fa-check-circle"></i> Beat uploaded successfully!
+    </div>
+
+    <script>
+        // SIMPLE LOCALSTORAGE DATABASE (100% free, works offline)
+        // This stores beats in user's browser
+        
+        // Initialize beats array
+        let beats = JSON.parse(localStorage.getItem('neplify_beats')) || [];
+        
+        // DOM Elements
+        const showUploadBtn = document.getElementById('showUploadBtn');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const uploadModal = document.getElementById('uploadModal');
+        const closeModal = document.getElementById('closeModal');
+        const signupForm = document.getElementById('signupForm');
+        const uploadForm = document.getElementById('uploadForm');
+        const signupBtn = document.getElementById('signupBtn');
+        const beatsContainer = document.getElementById('beatsContainer');
+        const successMessage = document.getElementById('successMessage');
+
+        // Check if user is "logged in"
+        let isLoggedIn = localStorage.getItem('neplify_user') || false;
+        
+        // Display existing beats
+        function displayBeats() {
+            if (beats.length === 0) {
+                beatsContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px; color: #666;">
+                        <i class="fas fa-music" style="font-size: 60px; margin-bottom: 20px; opacity: 0.3;"></i>
+                        <h3>No beats yet</h3>
+                        <p>Be the first to upload a beat!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            beatsContainer.innerHTML = beats.map((beat, index) => `
+                <div class="beat-card">
+                    <div class="beat-cover">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="beat-info">
+                        <h3 style="margin-bottom: 5px;">${beat.title}</h3>
+                        <p style="color: #8a2be2; margin-bottom: 10px;">
+                            <i class="fas fa-user"></i> ${beat.producer}
+                        </p>
+                        <p style="color: #666; margin-bottom: 15px;">${beat.genre}</p>
+                        <div style="display: flex; justify-content: space-between; color: #666; font-size: 14px;">
+                            <span><i class="fas fa-play"></i> ${beat.plays || 0}</span>
+                            <span><i class="fas fa-heart"></i> ${beat.likes || 0}</span>
+                            <span><i class="fas fa-clock"></i> ${beat.date}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Show upload modal
+        showUploadBtn.addEventListener('click', () => {
+            if (!isLoggedIn) {
+                signupForm.style.display = 'block';
+                uploadForm.style.display = 'none';
+            } else {
+                signupForm.style.display = 'none';
+                uploadForm.style.display = 'block';
+            }
+            uploadModal.style.display = 'flex';
+        });
+        
+        getStartedBtn.addEventListener('click', () => {
+            if (!isLoggedIn) {
+                signupForm.style.display = 'block';
+                uploadForm.style.display = 'none';
+            } else {
+                signupForm.style.display = 'none';
+                uploadForm.style.display = 'block';
+            }
+            uploadModal.style.display = 'flex';
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            uploadModal.style.display = 'none';
+        });
+        
+        // Sign up (simulated)
+        signupBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            
+            if (email && password) {
+                localStorage.setItem('neplify_user', email);
+                isLoggedIn = email;
+                signupForm.style.display = 'none';
+                uploadForm.style.display = 'block';
+                alert('Account created! You can now upload beats.');
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+        
+        // Handle beat upload
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('beatTitle').value;
+            const producer = document.getElementById('producerName').value;
+            const genre = document.getElementById('beatGenre').value;
+            const description = document.getElementById('beatDescription').value;
+            const fileInput = document.getElementById('mp3File');
+            
+            if (!title || !producer || !genre) {
+                alert('Please fill in required fields');
+                return;
+            }
+            
+            if (!fileInput.files[0]) {
+                alert('Please select an MP3 file');
+                return;
+            }
+            
+            // Create new beat object
+            const newBeat = {
+                id: Date.now(),
+                title,
+                producer,
+                genre,
+                description,
+                date: new Date().toLocaleDateString(),
+                plays: 0,
+                likes: 0,
+                // In a real app, you'd upload the file to a server
+                // For now, we just store the filename
+                fileName: fileInput.files[0].name,
+                fileSize: fileInput.files[0].size
+            };
+            
+            // Add to beats array
+            beats.unshift(newBeat);
+            
+            // Save to localStorage
+            localStorage.setItem('neplify_beats', JSON.stringify(beats));
+            
+            // Reset form
+            uploadForm.reset();
+            
+            // Close modal
+            uploadModal.style.display = 'none';
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+            
+            // Update display
+            displayBeats();
+            
+            // Show alert with next steps
+            alert('Beat uploaded successfully!\n\nIn a real app, this would:\n1. Upload MP3 to cloud storage\n2. Store data in database\n3. Make beat available to all users\n\nFor now, it\'s saved locally in your browser.');
+        });
+        
+        // Display initial beats
+        displayBeats();
+        
+        // Add some sample beats if empty
+        if (beats.length === 0) {
+            beats = [
+                {
+                    id: 1,
+                    title: "Midnight Drive",
+                    producer: "Lex Beats",
+                    genre: "Lo-Fi Hip Hop",
+                    description: "Smooth piano with vinyl crackle",
+                    date: "Today",
+                    plays: 42,
+                    likes: 15
+                },
+                {
+                    id: 2,
+                    title: "Trap Kingdom",
+                    producer: "Zane Productions",
+                    genre: "Trap",
+                    description: "Hard-hitting 808s and hi-hats",
+                    date: "Yesterday",
+                    plays: 89,
+                    likes: 32
+                },
+                {
+                    id: 3,
+                    title: "Summer Vibes",
+                    producer: "Melodic Mike",
+                    genre: "Pop",
+                    description: "Upbeat tropical beat",
+                    date: "2 days ago",
+                    plays: 127,
+                    likes: 48
+                }
+            ];
+            localStorage.setItem('neplify_beats', JSON.stringify(beats));
+            displayBeats();
+        }
+    </script>
+</body>
+</html>
